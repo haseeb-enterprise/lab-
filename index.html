@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Device Service Counter</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,"></head>
+<body><main class="counter">
+<header><p class="location">Entrance counter</p><h1>Lab Device Service Counter</h1><p>Use this page when a workstation, printer or lab connection needs attention.</p></header>
+<section aria-labelledby="report"><h2 id="report">Report a problem</h2><ol><li>Write down the workstation label and room.</li><li>List what was working before the issue and one step that reproduces it.</li><li>Pass the note to the service counter at the lab entrance.</li></ol>
+<p class="note">Keep passwords and personal details out of the report.</p></section>
+<footer><button id="test">Check missing resource</button><span id="result" role="status"></span></footer>
+</main><script>
+const result = document.querySelector('#result');
+async function checkMissing() {
+  try {
+    const response = await fetch('counter-hours.svg', {cache: 'no-store'});
+    result.textContent = `Test resource returned HTTP ${response.status}.`;
+  } catch {
+    result.textContent = 'Unable to connect to the lab server.';
+  }
+}
+document.querySelector('#test').addEventListener('click', checkMissing);
+if (new URLSearchParams(location.search).has('probe')) checkMissing();
+</script></body></html>
