@@ -26,6 +26,8 @@ def main():
         print("The backup fits.")
     else:
         print("The backup does not fit.")
+    if 0 <= capacity - total < capacity * 0.10:
+        print("Warning: less than 10% of the destination remains free.")
 
 
 if __name__ == "__main__":
